@@ -87,7 +87,7 @@ export const friendsData: FriendItem[] = [
   {
     id: 3,
     title: "Shane",
-    imgurl: "/images/avatar/Shane.jpg",
+    imgurl: "/images/friends/Shane.jpg",
     desc: "世间所有相遇，都是久别重逢",
     siteurl: "http://hustshare.top/",
     tags: ["Friend"],
@@ -95,7 +95,7 @@ export const friendsData: FriendItem[] = [
   {
     id: 4,
     title: "GuoZiming",
-    imgurl: "/images/avatar/GuoZiming.png",
+    imgurl: "/images/friends/GuoZiming.png",
     desc: "一位很厉害的学长，对我影响比较深刻的几位学长之一，欢迎去看看他的个人页面",
     siteurl: "https://mcxiaoxiao.github.io",
     tags: ["Friend"],
