@@ -8,8 +8,7 @@
 @import "./transition.css";
 @import "./animation-enhancements.css";
 /* 导入渐变按钮样式 */
-@import "./gradient-buttons.css";
-/* 导入 Banner 和网格布局样式 */
+@import "./gradient-buttons.css"; /* 导入 Banner 和网格布局样式 */
 @import "./banner.css";
 /* 加密内容样式已移除，现在直接使用非加密文章的样式 */
 
@@ -41,6 +40,25 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
+}
+
+/* 导入Maple Font */
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("/assets/font/MapleMono-NF-CN-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+code,
+pre,
+.code-block {
+  font-family: "Maple Mono NF CN", monospace !important;
+  font-variant-ligatures: contextual;
+  font-feature-settings:
+    "calt" 1,
+    "liga" 1;
 }
 
 /* 确保平滑滚动，并稳定滚动条宽度以避免布局左右抖动 */
