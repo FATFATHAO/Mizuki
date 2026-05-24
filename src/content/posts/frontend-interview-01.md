@@ -74,7 +74,7 @@ author: 'FATFATHAO'
 
 不过除了把`script`，放在最底部的方法，我们还有两个关键字可以选择: `async`和`defer`。MDN的文档里面给了一个很容易解释的截图：
 
-![async和defer](./img/async-defer.jpg])
+![async和defer](./img/async-defer.jpg)
 
 其中蓝色的代表js脚本网络加载时间，红色代表js脚本的实际实行时间，而绿色则代表了浏览器对于html的解析
 
