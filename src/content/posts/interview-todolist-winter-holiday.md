@@ -5,7 +5,7 @@ description: "寒假面试复习清单"
 image: ""
 tags: [interview]
 category: "interview"
-draft: false
+draft: true
 lang: "zh-CN"
 author: "FATFATHAO"
 ---
