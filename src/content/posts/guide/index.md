@@ -5,7 +5,7 @@ description: "How to use this blog template."
 image: "./cover.webp"
 tags: ["Mizuki", "Blogging", "Customization"]
 category: Guides
-draft: false
+draft: true
 ---
 
 
@@ -26,9 +26,6 @@ draft: false
 ---
 ```
 
-
-
-
 | Attribute     | Description                                                                                                                                                                                                 |
 |---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `title`       | The title of the post.                                                                                                                                                                                      |
@@ -45,8 +42,6 @@ draft: false
 | `draft`       | If this post is still a draft, which won't be displayed.                                                                                                                                                    |
 
 ## Where to Place the Post Files
-
-
 
 Your post files should be placed in `src/content/posts/` directory. You can also create sub-directories to better organize your posts and assets.
 
