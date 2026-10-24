@@ -1,0 +1,204 @@
+---
+import { FilterTabs } from "@components/atoms/filter-tabs";
+import { PageHeader } from "@components/features/page-header";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+import { siteConfig } from "../config";
+import { bookshelfData, type BookStatus } from "../data/bookshelf";
+
+if (!siteConfig.featurePages.bookshelf) {
+	return Astro.redirect("/404/");
+}
+
+const categories = [...new Set(bookshelfData.flatMap((book) => book.categories))];
+
+const tabs = [
+	{
+		value: "all",
+		label: "全部",
+		icon: "material-symbols:apps",
+		count: bookshelfData.length,
+	},
+	...categories.map((category) => ({
+		value: category,
+		label: category,
+		count: bookshelfData.filter((book) =>
+			book.categories.includes(category),
+		).length,
+	})),
+];
+
+const statusText: Record<BookStatus, string> = {
+	read: "已读完",
+	reading: "在读",
+	dropped: "弃坑",
+};
+
+const statusClass: Record<BookStatus, string> = {
+	read: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10",
+	reading: "text-[var(--primary)] bg-[var(--primary)]/10",
+	dropped: "text-black/50 dark:text-white/50 bg-black/5 dark:bg-white/10",
+};
+---
+
+<MainGridLayout title="书架" description="这些年读过、值得再翻一遍的网络小说">
+	<script>
+		import("../scripts/right-sidebar-layout.js");
+		import { loadIconify } from "../utils/icon-loader";
+
+		loadIconify().catch((error) => {
+			console.error("Failed to load Iconify:", error);
+		});
+	</script>
+
+	<script is:inline src="/js/filter-tabs-handler.js"></script>
+
+	<div
+		class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32"
+	>
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full">
+			<PageHeader
+				title="书架"
+				subtitle="这些年读过、值得再翻一遍的网络小说"
+			/>
+
+			<div class="mb-8">
+				<FilterTabs tabs={tabs} dataAttr="category" />
+			</div>
+
+			<div id="bookshelf-grid" class="grid gap-6 items-start">
+				{
+					bookshelfData.map((book) => (
+						<article
+							class="book-card group relative flex gap-4 rounded-xl border border-black/10 dark:border-white/10 p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+							data-category={book.categories.join(",")}
+						>
+							<div class="shrink-0 w-20 sm:w-24 aspect-[3/4] rounded-lg overflow-hidden">
+								{book.cover ? (
+									<img
+										src={book.cover}
+										alt={book.title}
+										loading="lazy"
+										class="w-full h-full object-cover"
+									/>
+								) : (
+									<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[var(--primary)]/25 to-[var(--primary)]/5 text-2xl font-bold text-[var(--primary)]">
+										{book.title.charAt(0)}
+									</div>
+								)}
+							</div>
+
+							<div class="flex-1 min-w-0">
+								<div class="flex items-start justify-between gap-2 mb-1">
+									<h3 class="text-lg font-bold text-black/90 dark:text-white/90 truncate group-hover:text-[var(--primary)] transition-colors duration-200">
+										{book.title}
+									</h3>
+									{book.status && (
+										<span
+											class:list={[
+												"shrink-0 px-2 py-0.5 text-xs rounded-md font-medium",
+												statusClass[book.status],
+											]}
+										>
+											{statusText[book.status]}
+										</span>
+									)}
+								</div>
+
+								<p class="text-xs text-black/50 dark:text-white/50 mb-2 truncate">
+									{book.author}
+									{book.year && ` · ${book.year}`}
+								</p>
+
+								<div class="flex flex-wrap items-center gap-2 mb-2">
+									{book.rating !== undefined && (
+										<span class="text-sm font-medium text-amber-600 dark:text-amber-400">
+											★ {book.rating}
+										</span>
+									)}
+									{book.categories.map((category) => (
+										<span class="px-1.5 py-0.5 text-xs rounded border border-black/10 dark:border-white/10 text-black/55 dark:text-white/55">
+											{category}
+										</span>
+									))}
+								</div>
+
+								{book.note && (
+									<p class="text-sm text-black/60 dark:text-white/60 line-clamp-2">
+										{book.note}
+									</p>
+								)}
+
+								{book.link && (
+									<a
+										href={book.link}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="inline-block mt-2 text-xs font-medium text-[var(--primary)] hover:underline"
+									>
+										去读 →
+									</a>
+								)}
+							</div>
+						</article>
+					))
+				}
+			</div>
+
+			<div id="no-results" class="hidden text-center py-16">
+				<p class="text-black/40 dark:text-white/40 text-lg">
+					没有匹配的小说
+				</p>
+			</div>
+		</div>
+	</div>
+</MainGridLayout>
+
+<style is:global>
+	#bookshelf-grid {
+		grid-template-columns: 1fr;
+	}
+
+	@media (min-width: 640px) {
+		#bookshelf-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	#main-grid[data-layout-mode="grid"] #bookshelf-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	@media (max-width: 639px) {
+		#main-grid[data-layout-mode="grid"] #bookshelf-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.book-card {
+		animation: fadeInUp 0.5s ease-out forwards;
+		opacity: 0;
+	}
+
+	.book-card.filtered-out {
+		display: none;
+	}
+
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.line-clamp-2 {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+</style>
